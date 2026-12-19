@@ -31,6 +31,12 @@ export const personalInfo = {
   bioExtra: `Currently exploring AI agents, EEG-based neural decoding, and LLM-powered applications. I believe the best software is invisible — it just works, intelligently.`,
 };
 
+// Decorative network outputs: edit this pool to change the floating labels.
+export const networkOutputs = [
+  'Synthesis', 'Resilience', 'Inquiry', 'Systems Thinking', 'Autonomy',
+  'Architecture', 'First Principles', 'Mythos', 'Obsession', 'Adaptability',
+];
+
 export const featuredProjects = [
   {
     id: "omnius-awakened",

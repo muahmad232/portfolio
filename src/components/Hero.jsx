@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { personalInfo } from '../data';
 import profilePic from '../assets/profile_pic.webp';
 import './Hero.css';
+import HeroBackdrop from './HeroBackdrop';
 
 const GITHUB_BLACK = (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -19,7 +20,7 @@ const LINKEDIN_BLACK = (
 const Hero = () => {
   return (
     <section className="hero" id="home">
-      <div className="hero__canvas" aria-hidden="true" />
+      <HeroBackdrop />
 
       <div className="hero__container">
         <div className="hero__content">
