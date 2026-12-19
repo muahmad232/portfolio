@@ -276,38 +276,63 @@
 }
 
 .hero__image-frame {
+  --portrait-backdrop: radial-gradient(ellipse at 48% 28%, #35382c 0%, #20221e 44%, #131513 78%);
+  --portrait-border: rgba(232, 255, 71, 0.18);
+  --portrait-shadow: 0 0 60px rgba(232, 255, 71, 0.06), 0 20px 60px rgba(0, 0, 0, 0.25);
+  --portrait-glow: rgba(232, 255, 71, 0.1);
   position: relative;
+  isolation: isolate;
   border-radius: 50%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
+  border: 1px solid var(--portrait-border);
+  background: var(--portrait-backdrop);
+  box-shadow: var(--portrait-shadow);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+[data-theme="light"] .hero__image-frame {
+  --portrait-backdrop: radial-gradient(ellipse at 48% 28%, #ffffff 0%, #f2f0e9 55%, #e5e2d9 100%);
+  --portrait-border: rgba(93, 86, 65, 0.16);
+  --portrait-shadow: 0 16px 48px rgba(59, 53, 35, 0.08);
+  --portrait-glow: rgba(255, 255, 255, 0.45);
 }
 
 .hero__image-glow {
   position: absolute;
-  inset: -40px;
-  background: radial-gradient(circle, rgba(232,255,71,0.06) 0%, transparent 70%);
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 38%, var(--portrait-glow) 0%, transparent 68%);
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
 
 .hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center bottom;
   display: block;
-  filter: contrast(1.05) brightness(0.95);
   transition: transform var(--transition-slow);
 }
 
-[data-theme="light"] .hero__image {
-  filter: contrast(1.02) brightness(1);
+@media (prefers-reduced-motion: reduce) {
+  .hero__image-wrap {
+    animation: none;
+  }
+
+  .hero__image-frame,
+  .hero__image {
+    transition: none;
+  }
 }
 
-.hero__image-frame:hover .hero__image {
-  transform: scale(1.02);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero__image-frame:hover .hero__image {
+    transform: scale(1.02);
+  }
 }
 
 .hero__image-badge {
@@ -422,7 +447,7 @@
   }
   .hero__image-wrap {
     order: -1;
-    max-width: 240px;
+    width: min(100%, 240px);
     margin: 0 auto;
   }
   .hero__image {
