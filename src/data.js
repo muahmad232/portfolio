@@ -266,36 +266,51 @@ export const allProjects = [
 
 export const skills = {
   ai_ml: [
-    { name: "Python", level: 90 },
-    { name: "TensorFlow", level: 80 },
-    { name: "Scikit-Learn", level: 88 },
-    { name: "Pandas / NumPy", level: 90 },
-    { name: "FAISS / RAG", level: 78 },
-    { name: "Hugging Face", level: 75 },
-    { name: "LLM Integration", level: 80 },
-    { name: "EEG / Signal Processing", level: 65 },
+    { name: "Python" },
+    { name: "TensorFlow" },
+    { name: "Scikit-Learn" },
+    { name: "Pandas / NumPy" },
+    { name: "FAISS / RAG" },
+    { name: "Hugging Face" },
+    { name: "LLM Integration" },
+    { name: "EEG / Signal Processing" },
   ],
   fullstack: [
-    { name: "React", level: 88 },
-    { name: "Node.js", level: 85 },
-    { name: "Express.js", level: 85 },
-    { name: "MongoDB", level: 82 },
-    { name: "REST APIs", level: 90 },
-    { name: "JavaScript", level: 88 },
-    { name: "HTML / CSS", level: 90 },
-    { name: "Tailwind CSS", level: 85 },
+    { name: "React" },
+    { name: "Node.js" },
+    { name: "Express.js" },
+    { name: "MongoDB" },
+    { name: "REST APIs" },
+    { name: "JavaScript" },
+    { name: "HTML / CSS" },
+    { name: "Tailwind CSS" },
   ],
   other: [
-    { name: "C / C++", level: 80 },
-    { name: "MySQL / PostgreSQL", level: 75 },
-    { name: "Git", level: 88 },
-    { name: "FastAPI", level: 78 },
+    { name: "C / C++" },
+    { name: "MySQL / PostgreSQL" },
+    { name: "Git" },
+    { name: "FastAPI" },
   ],
 };
+
+// Each workflow stage points to existing work, not a proficiency score.
+export const engineeringStages = [
+  { id: 'data', label: 'Data', verb: 'Find the signal', description: 'Prepare reliable inputs with retrieval, preprocessing, and data-quality pipelines.', tools: ['Polars', 'Pandas', 'FAISS'], projectId: 'clean-it' },
+  { id: 'model', label: 'Model', verb: 'Build intelligence', description: 'Combine trained models and contextual retrieval to turn information into useful predictions and responses.', tools: ['PyTorch', 'Scikit-Learn', 'Groq'], projectId: 'anomaly-detection-model' },
+  { id: 'api', label: 'API', verb: 'Connect the system', description: 'Bring intelligent workflows into applications through APIs and real-time services.', tools: ['FastAPI', 'LiveKit', 'Supabase'], projectId: 'omnius-awakened' },
+  { id: 'interface', label: 'Interface', verb: 'Make it usable', description: 'Build responsive interfaces that help people explore, interact, and get something done.', tools: ['React', 'Node.js', 'Tailwind CSS'], projectId: 'cyberlib' },
+];
+
+export const capabilityGroups = [
+  { id: 'ai_ml', title: 'Intelligent systems', description: 'Retrieval, learning, and real-time inference.', projectIds: ['paper-agent', 'anomaly-detection-model'] },
+  { id: 'fullstack', title: 'Web applications', description: 'From database to a considered interface.', projectIds: ['cyberlib', 'football-ai'] },
+  { id: 'other', title: 'Systems & tooling', description: 'The foundations that connect it all.', projectIds: ['clean-it', 'trapped'] },
+];
 
 export const certifications = [
   {
     name: "Machine Learning Specialization",
+    url: "https://coursera.org/share/7e386fcd537bd2dd9ee11dbf809b32b3",
     org: "DeepLearning.AI (Coursera)",
     courses: [
       "Supervised Machine Learning: Regression and Classification",
@@ -305,6 +320,7 @@ export const certifications = [
   },
   {
     name: "Deep Learning Specialization",
+    url: "https://www.credly.com/badges/a2a6942d-4695-444f-a54c-d62f181f3ddd/public_url",
     org: "DeepLearning.AI (Coursera)",
     courses: [
       "Neural Networks and Deep Learning",
@@ -315,6 +331,7 @@ export const certifications = [
   },
   {
     name: "Applied Data Science Lab",
+    url: "https://www.credly.com/badges/f496e915-0274-4710-9dfa-249c95dd8260/public_url",
     org: "WorldQuant University",
     courses: [],
   },

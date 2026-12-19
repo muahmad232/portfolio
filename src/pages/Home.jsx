@@ -6,16 +6,14 @@ import Skills from '../components/Skills';
 import About from '../components/About';
 import Contact from '../components/Contact';
 import { featuredProjects } from '../data';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import ScrollReveal from '../components/ScrollReveal';
 import './Home.css';
 
 const FeaturedProjects = () => {
-  const { ref, isVisible } = useScrollAnimation(0.1);
-
   return (
-    <section className="featured-projects" id="projects" ref={ref}>
-      <div className={`featured-projects__container ${isVisible ? 'featured-projects--visible' : ''}`}>
-        <div className="featured-projects__header">
+    <section className="featured-projects" id="projects">
+      <div className="featured-projects__container">
+        <ScrollReveal className="featured-projects__header">
           <div>
             <p className="section-label">Selected Work</p>
             <h2 className="featured-projects__title">
@@ -28,27 +26,27 @@ const FeaturedProjects = () => {
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </Link>
-        </div>
+        </ScrollReveal>
 
         <div className="featured-projects__grid">
           {featuredProjects.map((project, i) => (
-            <div
+            <ScrollReveal
               key={project.id}
               className="featured-projects__card-wrap"
-              style={{ animationDelay: `${i * 120}ms` }}
+              delay={i * 90}
             >
-              <ProjectCard project={project} featured />
-            </div>
+              <ProjectCard project={project} featured editorial="vertical" />
+            </ScrollReveal>
           ))}
         </div>
 
         {/* CTA strip */}
-        <div className="featured-projects__cta-strip">
-          <p className="mono">More projects coming soon — currently building in stealth 🚀</p>
+        <ScrollReveal className="featured-projects__cta-strip">
+          <p>More experiments, applications, and open-source work.</p>
           <Link to="/projects" className="featured-projects__cta mono">
             All Projects →
           </Link>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
@@ -56,7 +54,7 @@ const FeaturedProjects = () => {
 
 const Home = () => {
   return (
-    <main className="home">
+    <main className="home" id="main-content" tabIndex={-1}>
       <Hero />
       <FeaturedProjects />
       <Skills />

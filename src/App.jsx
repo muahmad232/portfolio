@@ -16,7 +16,7 @@ const ScrollManager = () => {
       // Small delay to let page render first
       setTimeout(() => {
         const el = document.getElementById(hash.replace('#', ''));
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        if (el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }, 100);
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -55,6 +55,7 @@ const AppInner = () => {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <ScrollManager />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <Routes>

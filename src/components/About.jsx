@@ -84,7 +84,12 @@ const About = () => {
               <div key={i} className="about__cert">
                 <div className="about__cert-dot" />
                 <div>
-                  <p className="about__cert-name">{cert.name}</p>
+                  <p className="about__cert-name">
+                    <a href={cert.url} target="_blank" rel="noopener noreferrer" className="about__cert-link">
+                      {cert.name} <span aria-hidden="true">↗</span>
+                      <span className="about__cert-link-note"> (opens in a new tab)</span>
+                    </a>
+                  </p>
                   <p className="about__cert-org mono">{cert.org}</p>
                   {cert.courses.length > 0 && (
                     <div className="about__cert-courses">

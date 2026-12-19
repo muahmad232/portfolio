@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { personalInfo } from '../data';
 import profilePic from '../assets/profile_pic.webp';
@@ -17,91 +17,9 @@ const LINKEDIN_BLACK = (
 );
 
 const Hero = () => {
-  const canvasRef = useRef(null);
-
-  /* Animated grid-dot background */
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let animId;
-    let t = 0;
-
-    let mouse = { x: -1000, y: -1000 };
-    const handleMouseMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    };
-    const handleMouseLeave = () => {
-      mouse.x = -1000;
-      mouse.y = -1000;
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseout', handleMouseLeave);
-
-    const resize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    };
-    resize();
-    window.addEventListener('resize', resize);
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-      const spacing = 32;
-      t += 0.008;
-
-      for (let x = 0; x < canvas.width; x += spacing) {
-        for (let y = 0; y < canvas.height; y += spacing) {
-          const dist = Math.sqrt((x - canvas.width / 2) ** 2 + (y - canvas.height / 2) ** 2);
-          const wave = Math.sin(dist * 0.015 - t) * 0.5 + 0.5;
-          let size = wave * 2.5 + 0.5;
-
-          let drawX = x;
-          let drawY = y;
-          let opacity = isDark ? 0.12 : 0.08;
-
-          // Cursor interaction
-          const dx = x - mouse.x;
-          const dy = y - mouse.y;
-          const mouseDist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 150; // Interaction radius
-
-          if (mouseDist < maxDist) {
-            const force = (maxDist - mouseDist) / maxDist;
-            const pushX = (dx / mouseDist) * force * 35;
-            const pushY = (dy / mouseDist) * force * 35;
-            
-            drawX += pushX;
-            drawY += pushY;
-            size += force * 2.5; 
-            opacity += force * (isDark ? 0.4 : 0.25);
-          }
-
-          ctx.beginPath();
-          ctx.arc(drawX, drawY, size, 0, Math.PI * 2);
-          ctx.fillStyle = isDark ? `rgba(232,255,71,${opacity})` : `rgba(0,0,0,${opacity})`;
-          ctx.fill();
-        }
-      }
-      animId = requestAnimationFrame(draw);
-    };
-    draw();
-
-    return () => {
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseout', handleMouseLeave);
-      cancelAnimationFrame(animId);
-    };
-  }, []);
-
   return (
     <section className="hero" id="home">
-      <canvas ref={canvasRef} className="hero__canvas" />
+      <div className="hero__canvas" aria-hidden="true" />
 
       <div className="hero__container">
         <div className="hero__content">
@@ -175,29 +93,15 @@ const Hero = () => {
             </a>
           </div>
 
-          {/* Stats row */}
-          <div className="hero__stats">
-            <div className="hero__stat">
-              <span className="hero__stat-num">3+</span>
-              <span className="hero__stat-label mono">Live Projects</span>
-            </div>
-            <div className="hero__stat-divider" />
-            <div className="hero__stat">
-              <span className="hero__stat-num">5×</span>
-              <span className="hero__stat-label mono">DL Certified</span>
-            </div>
-            <div className="hero__stat-divider" />
-            <div className="hero__stat">
-              <span className="hero__stat-num">NUST</span>
-              <span className="hero__stat-label mono">CS '27</span>
-            </div>
+          <div className="hero__credentials">
+            <span>NUST <strong>CS '27</strong></span>
+            <span>AI agents <span aria-hidden="true">&amp;</span> full-stack systems</span>
           </div>
         </div>
 
         {/* Profile image */}
         <div className="hero__image-wrap">
           <div className="hero__image-frame">
-            <div className="hero__image-glow" />
             <img
               src={profilePic}
               alt="Muhammad Ahmad"

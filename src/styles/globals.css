@@ -14,8 +14,8 @@
   --border-accent: #3a3a3a;
 
   --text-primary: #f0ede8;
-  --text-secondary: #888888;
-  --text-muted: #555555;
+  --text-secondary: #a6a6a0;
+  --text-muted: #91918b;
 
   --accent-primary: #e8ff47;   /* electric lime — AI feel */
   --accent-secondary: #47b8ff; /* cool blue — tech */
@@ -44,7 +44,7 @@
 
   --text-primary: #0f0f0f;
   --text-secondary: #5a5a5a;
-  --text-muted: #999999;
+  --text-muted: #68665f;
 
   --accent-primary: #1a1a1a;
   --accent-secondary: #0050cc;
@@ -75,6 +75,20 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reading text stays quiet; display type and metadata carry the personality. */
+p, .about__exp-point, .project-card__highlight, .capability__tools { font-family: Arial, Helvetica, sans-serif; }
+:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 5px; }
+section[id], article[id] { scroll-margin-top: 100px; }
+.skip-link { position: fixed; top: 0.75rem; left: 1rem; z-index: 2000; padding: 0.75rem 1rem; background: var(--text-primary); color: var(--bg-primary); border-radius: var(--radius-sm); transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+@media (max-width: 600px) {
+  .featured-projects, .skills, .about, .contact { padding-block: 4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
 ::selection {
@@ -171,6 +185,27 @@ button {
 }
 
 /* Page transition */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.scroll-reveal--visible, .scroll-reveal:focus-within { opacity: 1; transform: none; }
+.capabilities > .scroll-reveal { height: 100%; }
+.capability { height: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .about--visible .about__left, .contact--visible .contact__left { animation: sectionRise 0.85s ease both; }
+  .about--visible .about__right, .contact--visible .contact__right { animation: sectionRise 0.85s 0.15s ease both; }
+  .about__edu, .about__cert-item, .contact__info-item { transition: border-color var(--transition), transform var(--transition); }
+  .about__edu:hover, .contact__info-item:hover { transform: translateY(-3px); }
+  @keyframes sectionRise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal { opacity: 1; transform: none; }
+}
+
 .page-enter {
   opacity: 0;
   transform: translateY(20px);

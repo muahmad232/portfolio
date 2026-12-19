@@ -1,15 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
+import ImagePreview from './ImagePreview';
 import './ProjectCard.css';
 
-const ProjectCard = ({ project, featured = false }) => {
+const ProjectCard = ({ project, featured = false, editorial }) => {
+  const [previewOpen, setPreviewOpen] = useState(false);
   const { title, description, stack, category, type, live, repo, image, accentColor, year, highlights } = project;
 
   return (
-    <article className={`project-card ${featured ? 'project-card--featured' : ''}`} style={{ '--accent': accentColor }}>
+    <article id={featured ? undefined : project.id} className={`project-card ${featured ? 'project-card--featured' : ''} ${editorial ? `project-card--${editorial}` : ''}`} style={{ '--accent': accentColor }}>
       {image && (
-        <div className="project-card__image-container">
-          <img src={image} alt={title} className="project-card__image" />
-        </div>
+        <button type="button" className="project-card__image-container" aria-label={`Enlarge ${title} image`}
+          aria-haspopup="dialog" onClick={() => setPreviewOpen(true)}
+          onMouseMove={event => {
+            const rect = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty('--zoom-x', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+            event.currentTarget.style.setProperty('--zoom-y', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+          }}>
+          <img src={image} alt={`${title} interface`} className="project-card__image" loading="lazy" />
+          <span className="project-card__expand mono" aria-hidden="true">View full image ↗</span>
+        </button>
       )}
       <div className="project-card__inner">
         {/* Header */}
@@ -30,15 +39,15 @@ const ProjectCard = ({ project, featured = false }) => {
         <p className="project-card__desc">{description}</p>
 
         {/* Highlights */}
-        <ul className="project-card__highlights">
+        {!editorial && <ul className="project-card__highlights">
           {(highlights || []).map((h, i) => (
             <li key={i} className="project-card__highlight mono">{h}</li>
           ))}
-        </ul>
+        </ul>}
 
         {/* Stack */}
         <div className="project-card__stack">
-          {stack.map(tech => (
+          {(editorial ? stack.slice(0, 4) : stack).map(tech => (
             <span key={tech} className="project-card__tech mono">{tech}</span>
           ))}
         </div>
@@ -77,6 +86,7 @@ const ProjectCard = ({ project, featured = false }) => {
       </div>
       {/* Accent glow line */}
       <div className="project-card__glow" />
+      {previewOpen && <ImagePreview src={image} title={title} onClose={() => setPreviewOpen(false)} />}
     </article>
   );
 };

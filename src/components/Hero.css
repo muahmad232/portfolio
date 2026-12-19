@@ -14,6 +14,10 @@
   height: 100%;
   pointer-events: none;
   z-index: 0;
+  background-image: radial-gradient(var(--border-accent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.45;
+  mask-image: linear-gradient(90deg, transparent 35%, #000 100%);
 }
 
 .hero__container {
@@ -22,7 +26,7 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
-  gap: 4rem;
+  gap: 5rem;
   align-items: center;
   position: relative;
   z-index: 1;
@@ -30,9 +34,10 @@
 
 /* Content */
 .hero__content {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
 /* Tag */
@@ -50,8 +55,7 @@
   height: 8px;
   background: #22c55e;
   border-radius: 50%;
-  box-shadow: 0 0 8px #22c55e;
-  animation: blink 2s infinite;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
 }
 
 @keyframes blink {
@@ -63,13 +67,13 @@
 .hero__heading {
   display: flex;
   flex-direction: column;
-  line-height: 0.9;
+  line-height: 1;
   margin: 0;
 }
 
 .hero__heading-line {
   display: block;
-  font-size: clamp(2.2rem, 4.5vw, 4.8rem);
+  font-size: clamp(2.15rem, 4.1vw, 4.4rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   color: var(--text-primary);
@@ -111,8 +115,8 @@
 }
 
 .hero__role--primary {
-  color: var(--accent-primary);
-  border-color: var(--accent-primary);
+  color: var(--text-primary);
+  border-color: var(--border-accent);
   background: transparent;
 }
 
@@ -229,44 +233,26 @@
   transform: scale(1);
 }
 
-/* Stats */
-.hero__stats {
+/* Factual credentials, rather than counters */
+.hero__credentials {
   display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding-top: 0.5rem;
-  animation: slideUp 0.7s 0.55s ease both;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
 }
 
-.hero__stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.hero__stat-num {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: var(--text-primary);
-  line-height: 1;
-}
-
-.hero__stat-label {
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-}
-
-.hero__stat-divider {
-  width: 1px;
-  height: 36px;
-  background: var(--border);
-}
+.hero__credentials strong { color: var(--text-primary); font-weight: 500; }
+.hero__credentials > span + span { border-left: 1px solid var(--border-accent); padding-left: 1.25rem; }
 
 /* Image */
 .hero__image-wrap {
   position: relative;
+  width: min(100%, 380px);
+  justify-self: center;
   animation: fadeIn 0.9s 0.4s ease both;
 }
 
@@ -276,44 +262,59 @@
 }
 
 .hero__image-frame {
-  --portrait-backdrop: radial-gradient(ellipse at 48% 28%, #35382c 0%, #20221e 44%, #131513 78%);
-  --portrait-border: rgba(232, 255, 71, 0.18);
-  --portrait-shadow: 0 0 60px rgba(232, 255, 71, 0.06), 0 20px 60px rgba(0, 0, 0, 0.25);
-  --portrait-glow: rgba(232, 255, 71, 0.1);
+  /* Portrait positioning controls (shared by light/dark and mobile/desktop).
+     Scale: 1 = original size; smaller values leave more space around the figure.
+     X: negative moves left, positive moves right.
+     Y: negative moves up, positive moves down. */
+  --portrait-scale: 1.05;
+  --portrait-x: -5%;
+  --portrait-y: 0%;
+  /* Panel controls: a quiet studio backdrop, not a glowing badge. */
+  --portrait-radius: 18px;
+  --portrait-panel: var(--bg-secondary);
+  --portrait-light: rgba(255, 255, 255, 0.045);
+  --portrait-line: var(--border);
   position: relative;
   isolation: isolate;
-  border-radius: 50%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 1px solid var(--portrait-border);
-  background: var(--portrait-backdrop);
-  box-shadow: var(--portrait-shadow);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  border-radius: var(--portrait-radius);
+  border: 1px solid var(--portrait-line);
+  background: radial-gradient(ellipse at 40% 24%, var(--portrait-light), transparent 70%), var(--portrait-panel);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
 }
 
 [data-theme="light"] .hero__image-frame {
-  --portrait-backdrop: radial-gradient(ellipse at 48% 28%, #ffffff 0%, #f2f0e9 55%, #e5e2d9 100%);
-  --portrait-border: rgba(93, 86, 65, 0.16);
-  --portrait-shadow: 0 16px 48px rgba(59, 53, 35, 0.08);
-  --portrait-glow: rgba(255, 255, 255, 0.45);
+  --portrait-panel: var(--bg-card-hover);
+  --portrait-light: rgba(255, 255, 255, 0.55);
+  --portrait-line: var(--border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
 }
 
-.hero__image-glow {
+/* A fine inset rule adds an editorial detail without another outer shape. */
+.hero__image-frame::after {
+  content: '';
   position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 38%, var(--portrait-glow) 0%, transparent 68%);
+  inset: 12px;
+  border: 1px solid var(--portrait-line);
+  border-radius: calc(var(--portrait-radius) - 8px);
   pointer-events: none;
-  z-index: 0;
+  z-index: 2;
 }
 
 .hero__image {
   position: absolute;
-  inset: 0;
+  bottom: 0;
+  left: 50%;
   z-index: 1;
-  width: 100%;
+  width: 125%;
+  max-width: none;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center bottom;
+  /* Center the visible figure, rather than its asymmetrical transparent canvas. */
+  transform: translate(calc(-50% + var(--portrait-x)), var(--portrait-y)) scale(var(--portrait-scale));
+  transform-origin: center bottom;
   display: block;
   transition: transform var(--transition-slow);
 }
@@ -326,12 +327,6 @@
   .hero__image-frame,
   .hero__image {
     transition: none;
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero__image-frame:hover .hero__image {
-    transform: scale(1.02);
   }
 }
 
@@ -439,7 +434,7 @@
 /* Responsive */
 @media (max-width: 1024px) {
   .hero__container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     text-align: center;
   }
   .hero {
@@ -450,16 +445,22 @@
     width: min(100%, 240px);
     margin: 0 auto;
   }
-  .hero__image {
-    height: 100%;
-  }
   .hero__ctas,
+  .hero__tag,
   .hero__roles,
-  .hero__stats,
+  .hero__credentials,
   .hero__socials {
     justify-content: center;
   }
   .hero__bio { margin: 0 auto; }
   .hero__float { display: none; }
   .hero__scroll-indicator { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero__heading-line { font-size: clamp(1.8rem, 7.8vw, 2.75rem); white-space: normal; overflow-wrap: anywhere; }
+  .hero__container { gap: 3rem; }
+  .hero__tag { font-size: 0.7rem; }
+  .hero__credentials { font-size: 0.8rem; }
+  .hero__credentials > span + span { border-left: 0; padding-left: 0; }
 }

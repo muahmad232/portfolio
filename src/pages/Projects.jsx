@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { allProjects } from '../data';
 import ProjectCard from '../components/ProjectCard';
+import ScrollReveal from '../components/ScrollReveal';
 import './Projects.css';
 
 const FILTERS = ['All', 'AI/ML', 'Full-Stack', 'Other'];
@@ -13,7 +14,7 @@ const Projects = () => {
     : allProjects.filter(p => p.type === activeFilter);
 
   return (
-    <main className="projects-page">
+    <main className="projects-page" id="main-content" tabIndex={-1}>
       {/* Hero banner */}
       <div className="projects-page__hero">
         <div className="projects-page__hero-inner">
@@ -50,13 +51,13 @@ const Projects = () => {
           {filtered.length > 0 ? (
             <div className="projects-page__grid">
               {filtered.map((project, i) => (
-                <div
-                  key={project.id}
+                <ScrollReveal
+                  key={`${activeFilter}-${project.id}`}
                   className="projects-page__card-wrap"
-                  style={{ animationDelay: `${i * 80}ms` }}
+                  delay={(i % 2) * 90}
                 >
                   <ProjectCard project={project} />
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           ) : (

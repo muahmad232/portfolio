@@ -1,124 +1,70 @@
 import React, { useState } from 'react';
-import { skills } from '../data';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { Link } from 'react-router-dom';
+import { skills, allProjects, engineeringStages, capabilityGroups } from '../data';
 import './Skills.css';
-
-const SkillBadge = ({ name, delay = 0, isVisible }) => (
-  <div 
-    className={`skill-badge ${isVisible ? 'skill-badge--visible' : ''}`} 
-    style={{ transitionDelay: `${delay}ms` }}
-  >
-    <span className="skill-badge__name mono">{name}</span>
-  </div>
-);
-
-const TABS = [
-  { key: 'ai_ml', label: 'AI / ML', icon: '🤖' },
-  { key: 'fullstack', label: 'Full-Stack', icon: '🌐' },
-  { key: 'other', label: 'Other', icon: '⚙️' },
-];
+import ScrollReveal from './ScrollReveal';
 
 const Skills = () => {
-  const [activeTab, setActiveTab] = useState('ai_ml');
-  const { ref, isVisible } = useScrollAnimation(0.2);
-
-  const currentSkills = skills[activeTab] || [];
+  const [activeStage, setActiveStage] = useState(engineeringStages[0].id);
+  const stage = engineeringStages.find(item => item.id === activeStage);
+  const example = allProjects.find(project => project.id === stage.projectId);
 
   return (
-    <section className="skills" id="skills" ref={ref}>
+    <section className="skills" id="skills" aria-labelledby="skills-title">
       <div className="skills__container">
-        <div className="skills__header">
-          <p className="section-label">Technical Arsenal</p>
-          <h2 className="skills__title">
-            What I <span className="serif" style={{ fontStyle: 'italic' }}>build</span> with
-          </h2>
-          <p className="skills__subtitle">
-            Bridging intelligent models with scalable web applications — end-to-end.
-          </p>
-        </div>
-
-        {/* Tabs */}
-        <div className="skills__tabs">
-          {TABS.map(tab => (
-            <button
-              key={tab.key}
-              className={`skills__tab mono ${activeTab === tab.key ? 'skills__tab--active' : ''}`}
-              onClick={() => setActiveTab(tab.key)}
-            >
-              <span>{tab.icon}</span>
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Skills grid */}
-        <div className="skills__grid">
-          <div className="skills__badges">
-            {currentSkills.map((skill, i) => (
-              <SkillBadge
-                key={skill.name}
-                name={skill.name}
-                delay={i * 40}
-                isVisible={isVisible}
-              />
+        <ScrollReveal className="skills__header">
+          <p className="section-label">How I work</p>
+          <h2 className="skills__title" id="skills-title">From data to <span className="serif">deployment.</span></h2>
+          <p className="skills__subtitle">Intelligence is only useful when it reaches people. I build across the layers that get it there.</p>
+        </ScrollReveal>
+        <ScrollReveal className="workflow">
+          <div className="workflow__heading">
+            <span className="mono">A CONNECTED PRACTICE</span>
+            <span>Select a stage to explore</span>
+          </div>
+          <ol className="workflow__stages" aria-label="Data to deployment stages">
+            {engineeringStages.map((item, index) => (
+              <li key={item.id}>
+                <button type="button" className={`workflow__stage ${activeStage === item.id ? 'workflow__stage--active' : ''}`}
+                  aria-pressed={activeStage === item.id} aria-controls="workflow-detail" onClick={() => setActiveStage(item.id)}>
+                  <span className="workflow__number mono" aria-hidden="true">0{index + 1}</span>
+                  <span className="workflow__node" aria-hidden="true" />
+                  <span className="workflow__label">{item.label}</span>
+                  <span className="workflow__verb">{item.verb}</span>
+                </button>
+              </li>
             ))}
+          </ol>
+          <div className="workflow__detail" id="workflow-detail" aria-live="polite" aria-atomic="true">
+            <div><h3>{stage.verb}</h3><p>{stage.description}</p></div>
+            <div className="workflow__evidence">
+              <p className="mono">{stage.tools.join(' / ')}</p>
+              <Link to={`/projects#${example.id}`}>Explore {example.title} <span aria-hidden="true">↗</span></Link>
+            </div>
           </div>
-
-          {/* Info panel */}
-          <div className="skills__info">
-            {activeTab === 'ai_ml' && (
-              <div className="skills__panel">
-                <div className="skills__panel-icon">🧠</div>
-                <h3 className="skills__panel-title">ML Engineering</h3>
-                <p className="skills__panel-text">
-                  From raw data preprocessing through model training and deployment.
-                  Specialized in RAG pipelines, neural networks, and EEG-based
-                  signal decoding. Certified in Andrew Ng's Deep Learning Specialization.
-                </p>
-                <div className="skills__tags">
-                  {['RAG / FAISS', 'TensorFlow', 'Scikit-Learn', 'LLM Integration', 'EEG Signals', 'CNNs'].map(t => (
-                    <span key={t} className="skills__tag mono">{t}</span>
-                  ))}
-                </div>
+        </ScrollReveal>
+        <div className="capabilities">
+          {capabilityGroups.map((group, index) => (
+            <ScrollReveal key={group.id} delay={index * 80}>
+            <article className="capability">
+              <span className="capability__index mono">0{index + 1} / CAPABILITIES</span>
+              <h3>{group.title}</h3><p>{group.description}</p>
+              <ul className="capability__tools" aria-label={`${group.title} technologies`}>
+                {skills[group.id].map(skill => <li key={skill.name}>{skill.name}</li>)}
+              </ul>
+              <div className="capability__proof">
+                <span className="mono">IN PRACTICE</span>
+                {group.projectIds.map(id => {
+                  const project = allProjects.find(item => item.id === id);
+                  return <Link key={id} to={`/projects#${id}`}>{project.title} <span aria-hidden="true">↗</span></Link>;
+                })}
               </div>
-            )}
-            {activeTab === 'fullstack' && (
-              <div className="skills__panel">
-                <div className="skills__panel-icon">⚡</div>
-                <h3 className="skills__panel-title">MERN Stack</h3>
-                <p className="skills__panel-text">
-                  Full production-grade web applications from database to deployed frontend.
-                  React interfaces, Node/Express backends, MongoDB data layers —
-                  with clean REST APIs and real-time features.
-                </p>
-                <div className="skills__tags">
-                  {['React SPA', 'Node.js REST', 'Express.js', 'MongoDB', 'Tailwind CSS', 'Vercel Deploy'].map(t => (
-                    <span key={t} className="skills__tag mono">{t}</span>
-                  ))}
-                </div>
-              </div>
-            )}
-            {activeTab === 'other' && (
-              <div className="skills__panel">
-                <div className="skills__panel-icon">🔧</div>
-                <h3 className="skills__panel-title">Systems & Tools</h3>
-                <p className="skills__panel-text">
-                  Strong foundations in C/C++, relational databases, and
-                  developer tooling. FastAPI for ML microservices, Git for
-                  version control, and multiple IDEs across the stack.
-                </p>
-                <div className="skills__tags">
-                  {['C / C++', 'PostgreSQL', 'FastAPI', 'Git', 'PL/SQL', 'VS Code'].map(t => (
-                    <span key={t} className="skills__tag mono">{t}</span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+            </article>
+            </ScrollReveal>
+          ))}
         </div>
       </div>
     </section>
   );
 };
-
 export default Skills;

@@ -34,7 +34,7 @@ const Navbar = ({ theme, toggleTheme }) => {
           className="navbar__logo"
           onClick={() => {
             if (location.pathname === '/') {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
             }
           }}
         >
@@ -104,6 +104,8 @@ const Navbar = ({ theme, toggleTheme }) => {
             className={`navbar__hamburger ${menuOpen ? 'navbar__hamburger--open' : ''}`}
             onClick={() => setMenuOpen(p => !p)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             <span /><span /><span />
           </button>
@@ -111,7 +113,7 @@ const Navbar = ({ theme, toggleTheme }) => {
       </div>
 
       {/* Mobile menu */}
-      <div className={`navbar__mobile-menu ${menuOpen ? 'navbar__mobile-menu--open' : ''}`}>
+      <div id="mobile-navigation" className={`navbar__mobile-menu ${menuOpen ? 'navbar__mobile-menu--open' : ''}`} inert={menuOpen ? undefined : ''}>
         {navLinks.map(link => (
           <Link
             key={link.label}

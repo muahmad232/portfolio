@@ -260,6 +260,29 @@
   margin-bottom: 0.5rem;
 }
 
+.about__cert-link {
+  text-decoration: underline;
+  text-decoration-color: var(--border-accent);
+  text-underline-offset: 4px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.about__cert-link:hover,
+.about__cert-link:focus-visible {
+  color: var(--accent-primary);
+  text-decoration-color: currentColor;
+}
+
+.about__cert-link-note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .about__cert-courses {
   display: flex;
   flex-direction: column;
