@@ -357,9 +357,9 @@ export const experience = [
   },
   {
     role: "Research Intern",
-    company: "Research Lab",
+    company: "Romi Lab, NUST",
     location: "Islamabad, Pakistan",
-    period: "May 2025 – Present",
+    period: "May 2025 – Sep 2025",
     points: [
       "Orchestrating acquisition and preprocessing of raw EEG signal data for neural decoding ML models.",
       "Designing a predictive system using student EEG profiles to measure cognitive load and optimize lecture slides for visual accessibility.",
