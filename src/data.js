@@ -228,15 +228,15 @@ export const allProjects = [
     title: "MemeTent",
     slug: "memetent",
     description:
-      "Implemented a Java OOP content management app for digital asset tracking with maintainable class design and real-time state updates across linked entities.",
-    stack: ["Java", "OOP"],
-    category: "Software Development",
+      "Built two arcade games in Java Swing, Brick Breaker and a Dino Runner, with keyboard controls, collision detection, scoring and restart, plus meme GIFs and sound effects that play during gameplay.",
+    stack: ["Java", "Swing", "OOP"],
+    category: "Game Development",
     type: "Other",
     repo: "https://github.com/muahmad232/MemeTent",
     image: memeTentImg,
     accentColor: "#f59e0b",
     year: "2024",
-    highlights: ["Java App", "Object-Oriented Design", "Asset Management"],
+    highlights: ["Brick Breaker", "Dino Runner", "Meme GIF and sound reactions"],
   },
   {
     id: "portfolio",
@@ -259,14 +259,14 @@ export const allProjects = [
     title: "Trapped Maze Game",
     slug: "trapped",
     description:
-      "Built a C++ CLI maze game with procedural generation, synchronized multiplayer input handling, and real-time collision logic in a lightweight game loop.",
-    stack: ["C++", "CLI"],
+      "Built a 2D maze game in C++ with SFML, featuring procedurally generated mazes, three difficulty levels, simultaneous two-player mode, breadth-first search hints, and score saving to CSV.",
+    stack: ["C++", "SFML"],
     category: "Game Development",
     type: "Other",
     repo: "https://github.com/muahmad232/Trapped",
     accentColor: "#a855f7",
     year: "2023",
-    highlights: ["Procedural maze generation", "C++ game loop", "Head-to-head multiplayer"],
+    highlights: ["Procedural maze generation", "BFS hint system", "Two-player mode"],
   },
 ];
 
